@@ -59,3 +59,9 @@ Desktop.ini
 # MemoryCaptures
 [Mm]emoryCaptures/
 
+# Third-party asset packs (can be re-downloaded from Asset Store)
+# These are large binary files that bloat the repository
+Assets/Infima Games/
+Assets/ModularFirstPersonController/
+Assets/TacticalKnife_SilentHunter/
+
