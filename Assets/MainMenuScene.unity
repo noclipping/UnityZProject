@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.19466084, g: 0.21610841, b: 0.2500726, a: 1}
+  m_IndirectSpecularColor: {r: 0.42895943, g: 0.47683382, b: 0.5521573, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -267,7 +267,6 @@ GameObject:
   m_Component:
   - component: {fileID: 144904877}
   - component: {fileID: 144904876}
-  - component: {fileID: 144904875}
   m_Layer: 0
   m_Name: GameStateManager
   m_TagString: Untagged
@@ -275,18 +274,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &144904875
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 144904874}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7ce2b251edb047a47b1dbc284450afdc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &144904876
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -603,6 +590,49 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 238917307}
   m_CullTransparentMesh: 1
+--- !u!1 &607435099
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 607435101}
+  - component: {fileID: 607435100}
+  m_Layer: 0
+  m_Name: MenuButtonHelper
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &607435100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 607435099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ce2b251edb047a47b1dbc284450afdc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &607435101
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 607435099}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 548.83716, y: 295.8183, z: -359.19827}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 5
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &650087490
 GameObject:
   m_ObjectHideFlags: 0
@@ -686,7 +716,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 144904875}
+      - m_Target: {fileID: 607435100}
         m_TargetAssemblyTypeName: MenuButtonHelper, Assembly-CSharp
         m_MethodName: OnQuitButtonClicked
         m_Mode: 1
@@ -1099,7 +1129,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 144904875}
+      - m_Target: {fileID: 607435100}
         m_TargetAssemblyTypeName: MenuButtonHelper, Assembly-CSharp
         m_MethodName: OnPlayButtonClicked
         m_Mode: 1
