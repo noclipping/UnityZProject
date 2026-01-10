@@ -30,6 +30,13 @@ public class Pickup_Pistol : MonoBehaviour
             );
         }
 
+        // Notify saveable component if it exists
+        var saveable = GetComponent<Pickup_PistolSaveable>();
+        if (saveable != null)
+        {
+            saveable.MarkAsCollected();
+        }
+
         Destroy(gameObject);
     }
 }

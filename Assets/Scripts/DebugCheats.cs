@@ -15,7 +15,7 @@ public class DebugCheats : MonoBehaviour
     public PlayerHealth playerHealth;
     public WeaponManager weaponManager;
 
-    [Tooltip("Assign your pistol gun if you want direct ammo injection. If null, we’ll try to auto-find.")]
+    [Tooltip("Assign your pistol gun if you want direct ammo injection. If null, weï¿½ll try to auto-find.")]
     public HitscanGun pistolGun;
 
     [Header("Scene")]
@@ -56,6 +56,9 @@ public class DebugCheats : MonoBehaviour
 
     [Header("Utility")]
     public bool logActions = true;
+
+    // Counter for generating unique IDs for runtime-spawned zombies
+    private static int runtimeZombieCounter = 0;
 
     void Awake()
     {
@@ -251,8 +254,24 @@ public class DebugCheats : MonoBehaviour
             spawnRot = Quaternion.LookRotation(-flat.normalized, Vector3.up);
         }
 
-        Instantiate(zombiePrefab, spawnPos, spawnRot);
+        GameObject spawnedZombie = Instantiate(zombiePrefab, spawnPos, spawnRot);
 
-        if (logActions) Debug.Log($"[DebugCheats] Spawned zombie at {spawnPos}");
+        // Ensure runtime-spawned zombies get stable IDs for save/load system
+        // This allows them to be properly saved and restored
+        ZombieSaveable zombieSaveable = spawnedZombie.GetComponent<ZombieSaveable>();
+        if (zombieSaveable != null)
+        {
+            // Generate a stable, unique ID for runtime-spawned zombies
+            // Using a counter ensures each zombie gets a unique ID that persists across saves
+            runtimeZombieCounter++;
+            string stableID = $"Zombie_Runtime_{runtimeZombieCounter}_{System.DateTime.Now.Ticks}";
+            zombieSaveable.uniqueID = stableID;
+            
+            if (logActions) Debug.Log($"[DebugCheats] Spawned zombie at {spawnPos} with ID: {stableID}");
+        }
+        else
+        {
+            if (logActions) Debug.LogWarning($"[DebugCheats] Spawned zombie at {spawnPos} but it doesn't have ZombieSaveable component! It won't be saved. Make sure the zombie prefab has ZombieSaveable attached.");
+        }
     }
 }

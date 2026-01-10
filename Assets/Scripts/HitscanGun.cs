@@ -109,7 +109,7 @@ public class HitscanGun : MonoBehaviour
     {
         // Don't process input if disabled (death screen, etc.)
         if (!enabled) return;
-        
+
         // Spread recovery
         if (Time.time - lastShotTime > spreadResetDelay)
             currentSpread = Mathf.MoveTowards(currentSpread, 0f, spreadRecoverSpeed * Time.deltaTime);
@@ -330,7 +330,7 @@ public class HitscanGun : MonoBehaviour
         UpdateAmmoUI();
     }
 
-    void UpdateAmmoUI()
+    public void UpdateAmmoUI()
     {
         if (ammoText != null)
             ammoText.text = $"{bulletsInMag} / {reserveAmmo}";
@@ -351,4 +351,5 @@ public class HitscanGun : MonoBehaviour
         if (show)
             UpdateAmmoUI();
     }
+
 }

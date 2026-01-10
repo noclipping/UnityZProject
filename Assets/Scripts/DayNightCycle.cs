@@ -261,4 +261,62 @@ public class DayNightCycle : MonoBehaviour
         ApplyInstant(false);
         NotifyNightChanged(true);
     }
+
+    /// <summary>
+    /// Gets the current time in the cycle (for save/load).
+    /// Returns total elapsed time since cycle start.
+    /// </summary>
+    public float GetCurrentTime()
+    {
+        float totalTime = phaseTimer;
+        
+        // Add time from previous phases
+        switch (currentPhase)
+        {
+            case Phase.Dusk:
+                totalTime += dayDuration;
+                break;
+            case Phase.Night:
+                totalTime += dayDuration + transitionDuration;
+                break;
+            case Phase.Dawn:
+                totalTime += dayDuration + transitionDuration + nightDuration;
+                break;
+        }
+        
+        return totalTime;
+    }
+
+    /// <summary>
+    /// Sets the day/night cycle time (for save/load).
+    /// </summary>
+    public void SetTime(float totalTime, Phase phase)
+    {
+        currentPhase = phase;
+        
+        // Calculate phaseTimer based on phase
+        switch (phase)
+        {
+            case Phase.Day:
+                phaseTimer = totalTime % dayDuration;
+                ApplyInstant(true);
+                NotifyNightChanged(false);
+                break;
+            case Phase.Dusk:
+                phaseTimer = (totalTime - dayDuration) % transitionDuration;
+                TickTransition(toNight: true);
+                NotifyNightChanged(true);
+                break;
+            case Phase.Night:
+                phaseTimer = (totalTime - dayDuration - transitionDuration) % nightDuration;
+                ApplyInstant(false);
+                NotifyNightChanged(true);
+                break;
+            case Phase.Dawn:
+                phaseTimer = (totalTime - dayDuration - transitionDuration - nightDuration) % transitionDuration;
+                TickTransition(toNight: false);
+                NotifyNightChanged(false);
+                break;
+        }
+    }
 }

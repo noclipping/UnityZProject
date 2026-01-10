@@ -179,7 +179,7 @@ public class PlayerHealth : MonoBehaviour
 
     float Normalized => (maxHealth <= 0) ? 0f : Mathf.Clamp01((float)currentHealth / maxHealth);
 
-    void UpdateHealthUI(bool force = false)
+    public void UpdateHealthUI(bool force = false)
     {
         // Text
         string s = string.Format(healthFormat, currentHealth, maxHealth);

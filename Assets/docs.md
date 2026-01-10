@@ -303,10 +303,10 @@ Assets/
 
 ### Other Planned Systems
 
+- ✅ **Save/Load system** - **COMPLETE** (saves player state, inventory, pickups, zombies, day/night cycle)
 - Barricading buildings at night
 - Safe zones / interiors
 - Loot tier progression
-- Save/load system
 - Inventory grid UI
 - Audio + lighting polish
 - Ragdoll physics (currently deferred)
@@ -378,5 +378,6 @@ All foundational gameplay loops (movement, combat, AI, time, survival pressure) 
 - Game loop (main menu → gameplay → death → restart)
 - Loading screen with pre-warming
 - Performance optimizations
+- **Save/Load system** - Full persistence of player state, inventory, pickups, zombies, and day/night cycle
 
 Content expansion comes next.

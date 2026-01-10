@@ -79,7 +79,7 @@ public class PlayerInventory : MonoBehaviour
         UpdateUI();
     }
 
-    void UpdateUI()
+    public void UpdateUI()
     {
         if (foodText != null) foodText.text = $"Food: {foodCount}";
         if (bandageText != null) bandageText.text = $"Bandage: {bandageCount}";

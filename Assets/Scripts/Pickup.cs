@@ -58,6 +58,13 @@ public class Pickup : MonoBehaviour
             AudioSource.PlayClipAtPoint(pickupClip, transform.position, pickupVolume);
         }
 
+        // Notify saveable component if it exists
+        var saveable = GetComponent<PickupSaveable>();
+        if (saveable != null)
+        {
+            saveable.MarkAsCollected();
+        }
+
         Destroy(gameObject);
     }
 

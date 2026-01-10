@@ -138,7 +138,7 @@ public class WeaponManager : MonoBehaviour
     // EQUIPPING
     // ─────────────────────────────────────────────
 
-    void EquipKnife(bool force = false, bool animate = false)
+    public void EquipKnife(bool force = false, bool animate = false)
     {
         if (!force && !pistolEquipped) return;
 
@@ -155,7 +155,7 @@ public class WeaponManager : MonoBehaviour
         else SnapToRest(knifeGO, knifeRestPos, knifeRestRot);
     }
 
-    void EquipPistol(bool force = false, bool animate = false)
+    public void EquipPistol(bool force = false, bool animate = false)
     {
         if (!hasPistol) return;
         if (!force && pistolEquipped) return;

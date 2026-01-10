@@ -23,7 +23,7 @@ public class PlayerHunger : MonoBehaviour
     public Color fullColor = new Color(0.2f, 1f, 0.2f, 1f);   // green
     public Color midColor = new Color(1f, 0.9f, 0.2f, 1f);   // yellow
     public Color lowColor = new Color(1f, 0.2f, 0.2f, 1f);   // red
-    [Range(0f, 1f)] public float midPoint = 0.5f;            // where it becomes “yellow-ish”
+    [Range(0f, 1f)] public float midPoint = 0.5f;            // where it becomes ï¿½yellow-ishï¿½
 
     [Header("Vignette")]
     [Range(0f, 1f)] public float vignetteMaxAlpha = 0.55f;
@@ -85,14 +85,14 @@ public class PlayerHunger : MonoBehaviour
 
     float Normalized => (maxHunger <= 0f) ? 0f : Mathf.Clamp01(hunger / maxHunger);
 
-    void UpdateUI(bool force = false)
+    public void UpdateUI(bool force = false)
     {
         float t = Normalized;
 
         // Slider
         if (hungerSlider != null)
         {
-            // Works if slider min=0 max=1 OR min=0 max=100; we’ll set value accordingly:
+            // Works if slider min=0 max=1 OR min=0 max=100; weï¿½ll set value accordingly:
             if (Mathf.Approximately(hungerSlider.maxValue, 1f) && Mathf.Approximately(hungerSlider.minValue, 0f))
                 hungerSlider.value = t;
             else
